@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "just-watch-mcp": {
+      "command": "C:/mcp/just-watch-mcp/.venv/Scripts/python.exe",
+      "args": ["-m", "mcp_justwatch"],
+      "env": {
+        "FASTMCP_CHECK_FOR_UPDATES": "off"
+      }
+    }
+  }
+}

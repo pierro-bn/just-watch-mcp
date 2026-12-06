@@ -1,9 +1,9 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mcp-justwatch"
+name = "just-watch-mcp"
 version = "0.0.1"
 description = "MCP server for JustWatch streaming availability data."
 readme = "README.md"
@@ -12,32 +12,29 @@ authors = [
     { name = "Karol Krizka", email = "kkrizka@gmail.com" }
 ]
 dependencies = [
-    "fastmcp",
-    "simple-justwatch-python-api",
+    "fastmcp>=4.2.7,<5",
+    "simple-justwatch-python-api>=1.4,<2",
 ]
 
 [project.optional-dependencies]
-dev = [
-    "pytest>=7.0.0",
-    "pytest-asyncio>=0.21.0",
-    "black>=23.0.0",
-    "ruff>=0.1.0",
-]
+dev = ["mcp>=2.3,<3", "pytest>=9,<10", "ruff>=0.13,<1"]
 
 [project.scripts]
-mcp-justwatch = "mcp_justwatch.server:main"
+just-watch-mcp = "mcp_justwatch:main"
+mcp-justwatch = "mcp_justwatch:main"
+
+[project.urls]
+Source = "https://github.com/pierro-bn/just-watch-mcp"
+Upstream = "https://github.com/kkrizka/mcp-justwatch"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/mcp_justwatch"]
-
-[tool.black]
-line-length = 100
-target-version = ["py311"]
+only-include = ["src/mcp_justwatch.py"]
+sources = ["src"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
 
 [tool.pytest.ini_options]
-asyncio_mode = "auto"
+addopts = "-q"
 testpaths = ["tests"]

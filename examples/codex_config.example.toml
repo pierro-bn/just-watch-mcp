@@ -1,0 +1,6 @@
+[mcp_servers.just-watch-mcp]
+command = "C:/mcp/just-watch-mcp/.venv/Scripts/python.exe"
+args = ["-m", "mcp_justwatch"]
+
+[mcp_servers.just-watch-mcp.env]
+FASTMCP_CHECK_FOR_UPDATES = "off"
